@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book Appointment – Heal First Hospital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container navbar__inner">
+      <a href="index.html" class="navbar__logo">
+        <img src="images/assets/01_Logos_and_Branding/HealFirst_Logo_White_Background.png" alt="Heal First Hospital Logo" height="45" />
+        <span>Heal First</span>
+      </a>
+      <nav class="navbar__links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="specialities.html">Specialities</a>
+        <a href="doctors.html">Doctors</a>
+        <a href="facilities.html">Facilities</a>
+        <a href="schemes.html">Schemes</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="navbar__cta">
+        <a href="appointment.html" class="btn btn--primary">Book Appointment</a>
+      </div>
+      <button class="navbar__toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Content wrapped in <main> -->
+  <main class="container" style="max-width:700px; padding:40px 20px;">
+    <h1 style="text-align:center; margin-bottom:10px;">Book an Appointment</h1>
+    <p style="text-align:center; margin-bottom:30px;">Fill in your details and we'll get back to you shortly.</p>
+    
+    <!-- Added a hidden note that reveals which doctor was selected via URL -->
+    <p id="doctor-selection-note" style="text-align:center; color:var(--color-green); font-weight:600; display:none; margin-bottom:15px;"></p>
+
+    <form action="https://formspree.io/f/your-endpoint" method="POST" style="background:#f9f9f9; padding:30px; border-radius:10px;">
+      <input type="text" name="name" placeholder="Full Name" required style="width:100%; padding:12px; margin-bottom:15px; border:1px solid #ddd; border-radius:8px; font-size:1rem;" />
+      <input type="tel" name="phone" placeholder="Phone Number" required style="width:100%; padding:12px; margin-bottom:15px; border:1px solid #ddd; border-radius:8px; font-size:1rem;" />
+      <input type="email" name="email" placeholder="Email Address" style="width:100%; padding:12px; margin-bottom:15px; border:1px solid #ddd; border-radius:8px; font-size:1rem;" />
+      
+      <select name="department" id="department-select" required style="width:100%; padding:12px; margin-bottom:15px; border:1px solid #ddd; border-radius:8px; font-size:1rem;">
+        <option value="">Select Department</option>
+        <option value="Cardiology">Cardiology</option>
+        <option value="Orthopedics">Orthopedics</option>
+        <option value="Neurology">Neurology</option>
+        <option value="Gastroenterology">Gastroenterology</option>
+        <option value="Urology">Urology</option>
+        <option value="Pediatrics">Pediatrics</option>
+        <option value="Gynecology">Gynecology</option>
+        <option value="Ophthalmology">Ophthalmology</option>
+        <option value="Dermatology">Dermatology</option>
+      </select>
+      
+      <input type="date" name="preferred_date" id="date-picker" required style="width:100%; padding:12px; margin-bottom:15px; border:1px solid #ddd; border-radius:8px; font-size:1rem;" />
+      <input type="time" name="preferred_time" required style="width:100%; padding:12px; margin-bottom:15px; border:1px solid #ddd; border-radius:8px; font-size:1rem;" />
+      
+      <!-- Hidden field to pass the specific doctor name to Formspree -->
+      <input type="hidden" name="requested_doctor" id="requested-doctor" value="" />
+
+      <textarea name="message" placeholder="Any additional notes" style="width:100%; padding:12px; margin-bottom:15px; border:1px solid #ddd; border-radius:8px; font-size:1rem; height:100px;"></textarea>
+      
+      <button type="submit" class="btn btn--primary" style="width:100%;">Submit Appointment Request</button>
+    </form>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div><h4>Heal First</h4><p>Compassionate care, expert hands.</p></div>
+      <div><h4>Quick Links</h4><a href="about.html">About</a><br /><a href="doctors.html">Doctors</a></div>
+      <div><h4>Contact</h4><p>📞 +91 123 456 7890</p><p>🏥 123, Hospital Road</p></div>
+    </div>
+    <div class="footer__bottom"><p>&copy; 2026 Heal First Hospital. All rights reserved.</p></div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/forms.js"></script>
+  
+  <!-- New Script: Date Validation & URL Parsing -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // 1. Prevent selecting past dates
+      const dateInput = document.getElementById('date-picker');
+      if(dateInput) {
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.setAttribute('min', today);
+      }
+
+      // 2. Read URL params to auto-fill department based on selected doctor
+      const urlParams = new URLSearchParams(window.location.search);
+      const doctorSlug = urlParams.get('doctor');
+
+      if(doctorSlug) {
+        // Map of doctor slugs to their department and proper names
+        const doctorData = {
+          'dr-ananya-sharma': { dept: 'Cardiology', name: 'Dr. Ananya Sharma' },
+          'dr-rajesh-kumar': { dept: 'Orthopedics', name: 'Dr. Rajesh Kumar' }
+        };
+
+        const matchedDoctor = doctorData[doctorSlug];
+        
+        if(matchedDoctor) {
+          // Pre-select department dropdown
+          const deptSelect = document.getElementById('department-select');
+          if(deptSelect) deptSelect.value = matchedDoctor.dept;
+
+          // Fill hidden input so Formspree receives the specific doctor's name
+          document.getElementById('requested-doctor').value = matchedDoctor.name;
+
+          // Show a note to the user confirming their selection
+          const noteText = document.getElementById('doctor-selection-note');
+          noteText.textContent = `Booking consultation with ${matchedDoctor.name} (${matchedDoctor.dept})`;
+          noteText.style.display = 'block';
+        }
+      }
+    });
+  </script>
+</body>
+</html>

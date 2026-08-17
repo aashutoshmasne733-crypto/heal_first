@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us – Heal First Hospital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container navbar__inner">
+      <a href="index.html" class="navbar__logo">
+        <img src="images/assets/01_Logos_and_Branding/HealFirst_Logo_White_Background.png" alt="Heal First Hospital Logo" height="45" />
+        <span>Heal First</span>
+      </a>
+      <nav class="navbar__links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="specialities.html">Specialities</a>
+        <a href="doctors.html">Doctors</a>
+        <a href="facilities.html">Facilities</a>
+        <a href="schemes.html">Schemes</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="navbar__cta">
+        <a href="appointment.html" class="btn btn--primary">Book Appointment</a>
+      </div>
+      <button class="navbar__toggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Content -->
+  <div class="container">
+    <h1 style="text-align:center; margin:40px 0 10px;">Contact Us</h1>
+    <p style="text-align:center; max-width:700px; margin:0 auto 20px;">We're here to help. Reach out to us for appointments, enquiries, or any assistance.</p>
+
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>📍 Address</h3>
+        <p>123, Hospital Road,<br />City – 110001, India</p>
+        <h3>📞 Phone</h3>
+        <p><strong>General:</strong> +91 123 456 7890</p>
+        <p><strong>Appointments:</strong> +91 987 654 3210</p>
+        <h3>📧 Email</h3>
+        <p><a href="mailto:info@healfirst.com">info@healfirst.com</a></p>
+        <div class="emergency">
+          <strong>🚨 Emergency:</strong> +91 1122 334 455<br />
+          <span style="font-size:0.9rem;">(24/7 ambulance and emergency services)</span>
+        </div>
+        <h3>🕒 Working Hours</h3>
+        <p>Mon–Sat: 8:00 AM – 8:00 PM<br />Sunday: 9:00 AM – 2:00 PM</p>
+      </div>
+      <div class="contact-form">
+        <h3>Send us a message</h3>
+        <form action="https://formspree.io/f/your-endpoint" method="POST">
+          <input type="text" name="name" placeholder="Your Name" required />
+          <input type="email" name="email" placeholder="Your Email" required />
+          <input type="tel" name="phone" placeholder="Phone Number" required />
+          <textarea name="message" placeholder="Your Message" required></textarea>
+          <button type="submit">Send Message</button>
+        </form>
+        <div class="map-placeholder">🗺️ Map will be embedded here</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div><h4>Heal First</h4><p>Compassionate care, expert hands.</p></div>
+      <div><h4>Quick Links</h4><a href="about.html">About</a><br /><a href="doctors.html">Doctors</a></div>
+      <div><h4>Contact</h4><p>📞 +91 123 456 7890</p><p>🏥 123, Hospital Road</p></div>
+    </div>
+    <div class="footer__bottom"><p>&copy; 2026 Heal First Hospital. All rights reserved.</p></div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/forms.js"></script>
+</body>
+</html>
